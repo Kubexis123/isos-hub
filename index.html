@@ -1,52 +1,104 @@
+
+
 <!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Funny ISO – Free fan-made operating systems.">
-<title>Funny ISO</title>
+<title>Funny ISOs</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
-  font-family: "Segoe UI", sans-serif;
-  background: #eef3fc;
-  color: #17233b;
-  margin: 0;
+* {
+  box-sizing: border-box;
 }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #17233b;
+  background-color: #eef3fc;
+  background-image: url("pozadi.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
 header {
-  background: white;
+  background: #ffffffdd;
+  backdrop-filter: blur(15px);
   padding: 20px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
+
+header strong {
+  font-size: 25px;
+}
+
 main {
   max-width: 1100px;
   margin: auto;
   padding: 40px 20px;
 }
-h1 { font-size: 48px; }
-.hero { text-align: center; }
+
+.hero {
+  text-align: center;
+  background: #ffffffdd;
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 22px;
+}
+
+h1 {
+  font-size: 48px;
+  margin: 10px;
+}
+
 input, button, select {
   padding: 13px;
   border: 1px solid #b8c6da;
   border-radius: 10px;
   font: inherit;
 }
-input { width: 100%; margin: 25px 0; }
-button { cursor: pointer; }
+
+input {
+  width: 100%;
+  margin: 25px 0;
+}
+
+button {
+  cursor: pointer;
+}
+
 #files {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
   gap: 20px;
 }
+
 .card {
-  background: white;
+  background: #ffffffed;
+  backdrop-filter: blur(12px);
   padding: 25px;
   border-radius: 18px;
-  box-shadow: 0 5px 20px #00000012;
+  box-shadow: 0 5px 20px #00000022;
   overflow-wrap: anywhere;
+  transition: transform .2s;
 }
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.symbol {
+  font-size: 48px;
+}
+
 a {
   display: block;
   background: #0067c0;
@@ -56,75 +108,151 @@ a {
   text-decoration: none;
   text-align: center;
 }
+
+a:hover {
+  background: #004c99;
+}
+
 body.dark {
-  background: #151922;
+  color: white;
+  background-color: #151922;
+}
+
+.dark header,
+.dark .card,
+.dark .hero {
+  background: #252c39ed;
+}
+
+.dark input,
+.dark select,
+.dark button {
+  background: #252c39;
   color: white;
 }
-.dark header, .dark .card {
-  background: #252c39;
-}
+
 footer {
   text-align: center;
-  padding: 40px;
+  padding: 25px;
+  margin: 30px 20px;
+  background: #ffffffdd;
+  border-radius: 15px;
+}
+
+.dark footer {
+  background: #252c39ed;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <strong>💿 Funny ISO</strong>
+  <strong>💿 Funny ISOs</strong>
+
   <div>
-    <select id="language">
+    <select id="language" aria-label="Language">
       <option value="cs">Čeština</option>
       <option value="en">English</option>
       <option value="sk">Slovenčina</option>
       <option value="de">Deutsch</option>
     </select>
-    <button id="theme">🌙</button>
+
+    <button id="theme" aria-label="Theme">🌙</button>
   </div>
 </header>
+
 <main>
+
   <div class="hero">
-    <h1>Funny ISO</h1>
+    <h1>💿 Funny ISOs</h1>
     <p id="subtitle"></p>
   </div>
-  <input id="search">
+
+  <input id="search" type="search" aria-label="Search">
+
   <div id="files"></div>
+
 </main>
-<footer>© 2026 Funny ISO · Fan-made projects</footer>
+
+<footer>
+  © 2026 Funny ISOs · Fan-made projects
+</footer>
+
 <script>
+
 const texts = {
-  cs: ["Vlastní operační systémy zdarma!",
-       "Vyhledat ISO...", "Stáhnout ISO",
-       "Zatím žádné ISO soubory.",
-       "Soubory se nepodařilo načíst."],
-  en: ["Free fan-made operating systems!",
-       "Search ISO...", "Download ISO",
-       "No ISO files yet.",
-       "Could not load files."],
-  sk: ["Vlastné operačné systémy zadarmo!",
-       "Vyhľadať ISO...", "Stiahnuť ISO",
-       "Zatiaľ žiadne ISO súbory.",
-       "Súbory sa nepodarilo načítať."],
-  de: ["Kostenlose Fan-Betriebssysteme!",
-       "ISO suchen...", "ISO herunterladen",
-       "Noch keine ISO-Dateien.",
-       "Dateien konnten nicht geladen werden."]
+  cs: [
+    "Vlastní zábavné operační systémy zdarma!",
+    "Vyhledat ISO...",
+    "Stáhnout ISO",
+    "Žádné ISO soubory nenalezeny.",
+    "Soubory se nepodařilo načíst.",
+    "Načítání..."
+  ],
+
+  en: [
+    "Free funny fan-made operating systems!",
+    "Search ISO...",
+    "Download ISO",
+    "No ISO files found.",
+    "Could not load files.",
+    "Loading..."
+  ],
+
+  sk: [
+    "Vlastné zábavné operačné systémy zadarmo!",
+    "Vyhľadať ISO...",
+    "Stiahnuť ISO",
+    "Žiadne ISO súbory sa nenašli.",
+    "Súbory sa nepodarilo načítať.",
+    "Načítavanie..."
+  ],
+
+  de: [
+    "Kostenlose Fan-Betriebssysteme!",
+    "ISO suchen...",
+    "ISO herunterladen",
+    "Keine ISO-Dateien gefunden.",
+    "Dateien konnten nicht geladen werden.",
+    "Wird geladen..."
+  ]
 };
 
-let lang = navigator.language.split("-")[0];
-if (!texts[lang]) lang = "en";
+const $ = id => document.getElementById(id);
+
+let lang = localStorage.getItem("language")
+  || navigator.language.split("-")[0];
+
+if (!texts[lang]) {
+  lang = "en";
+}
 
 let files = [];
 let failed = false;
-const $ = id => document.getElementById(id);
+let loading = true;
 
 function render() {
+
   const t = texts[lang];
+
   document.documentElement.lang = lang;
+
   $("language").value = lang;
+
   $("subtitle").textContent = t[0];
+
   $("search").placeholder = t[1];
+
   $("files").replaceChildren();
+
+  if (loading || failed) {
+    const message = document.createElement("article");
+    message.className = "card";
+    message.textContent = loading ? t[5] : t[4];
+    $("files").append(message);
+    return;
+  }
 
   const filtered = files.filter(f =>
     f.name.toLowerCase().includes(
@@ -133,73 +261,122 @@ function render() {
   );
 
   if (!filtered.length) {
-    $("files").textContent = failed ? t[4] : t[3];
+    const message = document.createElement("article");
+    message.className = "card";
+    message.textContent = t[3];
+    $("files").append(message);
   }
 
   filtered.forEach(f => {
+
     const card = document.createElement("article");
     card.className = "card";
 
+    const symbol = document.createElement("div");
+    symbol.className = "symbol";
+    symbol.textContent = "💿";
+
     const title = document.createElement("h2");
-    title.textContent = "💿 " + f.name.replace(/\.iso$/i,"");
+    title.textContent = f.name.replace(/\.iso$/i,"");
 
     const size = document.createElement("p");
-    size.textContent = (f.size / 1048576).toFixed(2) + " MB";
+    size.textContent =
+      (f.size / 1048576).toFixed(2) + " MB";
 
     const link = document.createElement("a");
     link.href = f.download_url;
-    link.textContent = "↓ " + t[2];
+    link.textContent = "⬇ " + t[2];
 
-    card.append(title, size, link);
+    card.append(symbol, title, size, link);
+
     $("files").append(card);
+
   });
+
 }
 
 $("language").onchange = e => {
+
   lang = e.target.value;
+
+  localStorage.setItem("language", lang);
+
   render();
+
 };
 
 $("search").oninput = render;
 
-$("theme").onclick = () => {
-  document.body.classList.toggle("dark");
-};
+function setTheme(dark) {
 
-if (matchMedia("(prefers-color-scheme: dark)").matches) {
-  document.body.classList.add("dark");
+  document.body.classList.toggle("dark", dark);
+
+  $("theme").textContent = dark ? "☀️" : "🌙";
+
 }
 
+setTheme(
+  localStorage.getItem("theme")
+    ? localStorage.getItem("theme") === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches
+);
+
+$("theme").onclick = () => {
+
+  const dark =
+    !document.body.classList.contains("dark");
+
+  setTheme(dark);
+
+  localStorage.setItem(
+    "theme",
+    dark ? "dark" : "light"
+  );
+
+};
+
 async function loadFiles() {
+
   try {
+
     const owner = location.hostname.split(".")[0];
-    const repo = location.pathname.split("/")[1];
+
+    const repo = location.pathname.split("/")[1]
+      || owner + ".github.io";
+
     const response = await fetch(
       `https://api.github.com/repos/${owner}/${repo}/contents`
     );
-    if (!response.ok) throw new Error();
+
+    if (!response.ok) {
+      throw new Error("GitHub API error");
+    }
+
     const data = await response.json();
+
     files = data.filter(f =>
       f.type === "file" && /\.iso$/i.test(f.name)
     );
-  } catch {
+
+  } catch (error) {
+
     failed = true;
+
+  } finally {
+
+    loading = false;
+
+    render();
+
   }
-  render();
+
 }
 
 render();
+
 loadFiles();
+
 </script>
+
 </body>
 </html>
-<style>
-body, body.dark {
-  background-image: url("pozadi.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-</style>
-
